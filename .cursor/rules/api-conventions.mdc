@@ -1,0 +1,44 @@
+---
+description: API route patterns and conventions
+globs: src/app/api/**/*.ts
+alwaysApply: false
+---
+
+# API Conventions
+
+## Structure
+
+- `app/api/<entity>/route.ts` – GET (list), POST (create)
+- `app/api/<entity>/[id]/route.ts` – GET, PUT, DELETE
+
+## Auth
+
+```typescript
+import { verifyToken } from "@/lib/auth";
+
+// In handler:
+const user = verifyToken(req);
+if (!user) {
+  return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+}
+```
+
+## Database
+
+```typescript
+import { connectDB } from "@/lib/db";
+import Model from "@/lib/models/ModelName";
+
+await connectDB();
+const doc = await Model.findById(id);
+```
+
+## Response Patterns
+
+- Success: `NextResponse.json(data)` or `NextResponse.json(data, { status: 201 })`
+- Error: `NextResponse.json({ error: "message" }, { status: 4xx })`
+- Mongoose IDs: Return `{ ...doc.toObject(), id: doc._id.toString() }` for consistency
+
+## Error Handling
+
+Always wrap in try/catch; log and return 500 for unexpected errors.

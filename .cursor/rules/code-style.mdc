@@ -1,0 +1,30 @@
+---
+description: TypeScript and code style standards
+globs: "**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# Code Style
+
+## TypeScript
+
+- Prefer interfaces for object shapes; use types from `src/types/`
+- Avoid `any`; use `unknown` or proper types
+- Use `Omit<T, "id">` when creating new entities (id from DB)
+
+## Imports
+
+- Use `@/` alias for `src/`
+- Group: React, then lib/context, then components, then relative
+
+## Styling (Tailwind)
+
+- Use existing palette: indigo (primary), purple (cell groups), teal/cyan (SMS), emerald (success)
+- Modals: gradient header, rounded-2xl, shadow-2xl
+- Forms: `border border-gray-300 rounded-lg`, `focus:ring-2 focus:ring-{color}-500`
+
+## Naming
+
+- Components: PascalCase
+- Files: PascalCase for components, camelCase for utilities
+- API routes: kebab-case in URL (`/api/auth/login`)

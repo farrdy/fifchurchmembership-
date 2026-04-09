@@ -1,0 +1,31 @@
+---
+description: React component and page patterns
+globs: src/components/**/*.tsx, src/app/**/page.tsx
+alwaysApply: false
+---
+
+# React Component Conventions
+
+## Client Components
+
+- Add `"use client"` when using `useState`, `useEffect`, `useRouter`, or context
+- Use `useCallback` / `useMemo` for expensive or stable values
+
+## Shared Components
+
+- **Button** – Use `Button` from `@/components/Button`; variants: `primary`, `secondary`, `icon`; colors: `indigo`, `purple`, `emerald`, `blue`, `red`
+- **Pagination** – Use for tables; props: `currentPage`, `totalPages`, `onPageChange`
+- **Modals** – Backdrop + centered card; follow `MemberModal`, `VisitorModal` patterns
+
+## Modals
+
+- Fixed overlay, `z-50`, backdrop `onClick={onClose}`
+- Header with gradient (entity-specific color), close button
+- Form with `onSubmit`, `Button` for Cancel/Submit
+- Pass `isOpen`, `onClose`, `onSave`, and entity data as props
+
+## Tables
+
+- Search input, "New" button, paginated rows
+- Per-row actions: View, Edit, Delete (icon `Button` with `variant="icon"`)
+- Use `Pagination` at bottom

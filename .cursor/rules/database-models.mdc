@@ -1,0 +1,41 @@
+---
+description: MongoDB models and Mongoose schemas
+globs: src/lib/models/**/*.ts, src/lib/db.ts
+alwaysApply: false
+---
+
+# Database & Models
+
+## Connection
+
+- Use `connectDB()` from `@/lib/db` at the start of each API handler
+- `MONGODB_URI` env var; default `mongodb://localhost:27017/church-membership`
+
+## Model Pattern
+
+```typescript
+import mongoose from "mongoose";
+
+const Schema = new mongoose.Schema(
+  { field: { type: String, required: true }, ... },
+  { timestamps: true }
+);
+
+export default mongoose.models.ModelName || mongoose.model("ModelName", Schema);
+```
+
+## Existing Models
+
+- **User** – email, password (bcrypt), name
+- **Member** – name, surname, email, cellphone, homeAddress, photo, maritalStatus, churchRoles[], `cellGroupId` → ref **CellGroup** (ObjectId)
+- **Visitor** – name, surname, cellphone, email, address, dateVisited
+- **NewComer** – name, surname, cellphone, email, address, dateJoined
+- **CellGroup** – name, location, leaderName, leaderAvatar
+- **Tithe** – `memberId` → ref **Member** (ObjectId), fullName, datePaid, amount, paymentMode, receiptNumber
+- **CellGroupActivity** – `cellGroupId` → ref **CellGroup** (ObjectId), date, topic, summary, attendance, visitors, newcomers, totalOffering
+
+## APIs
+
+- `GET /api/members?all=1` – all members (for dashboard context)
+- `GET|POST /api/cellgroup-activities`, `GET|PUT|DELETE /api/cellgroup-activities/[id]`
+- `GET /api/users` – list users (no passwords)

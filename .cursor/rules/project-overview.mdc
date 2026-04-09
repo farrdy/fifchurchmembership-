@@ -1,0 +1,28 @@
+---
+description: Church Membership project overview and architecture
+alwaysApply: true
+---
+
+# Church Membership System
+
+## Architecture
+
+- **Next.js 15** App Router, TypeScript, Tailwind CSS
+- **MongoDB** via Mongoose; models in `src/lib/models/`
+- **JWT auth** – login at `/login`, token in localStorage, `Authorization: Bearer` for APIs
+- **AuthGuard** – protects all routes except `/login`; redirects unauthenticated users
+
+## Key Paths
+
+- `src/app/api/` – API routes (auth, members, visitors, newcomers, cellgroups, tithes)
+- `src/components/` – UI components; use `Button` for actions
+- `src/context/` – `AuthContext` (token, login, logout), `MembersContext` (members state)
+- `src/lib/` – `db.ts` (MongoDB), `jwt.ts`, `auth.ts`, `models/`
+- `src/types/` – TypeScript interfaces for entities
+
+## Auth Flow
+
+1. Unauthenticated → redirected to `/login`
+2. Login POST to `/api/auth/login` → returns JWT
+3. Token stored in localStorage; `AuthContext` provides `isAuthenticated`, `login`, `logout`
+4. Protected APIs require `Authorization: Bearer <token>`
